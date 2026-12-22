@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import { instagramPosts } from "../data/site";
+import SectionHeading from "./ui/SectionHeading.astro";
+import Icon from "./ui/Icon.astro";
+---
+
+<section
+  id="instagram"
+  class="py-20 sm:py-28"
+  aria-labelledby="instagram-title"
+>
+  <div class="container-site">
+    <SectionHeading id="instagram-title" title="Instagram">
+      Fresh arrangements, studio moments and seasonal inspiration — straight
+      from our feed.
+    </SectionHeading>
+
+    <ul class="mx-auto mt-14 grid max-w-6xl grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+      {instagramPosts.map((post, index) => (
+        <li data-reveal style={`--reveal-delay: ${index * 100}ms`}>
+          <figure class="group relative overflow-hidden rounded-xl">
+            <Image
+              src={post.image}
+              alt={post.alt}
+              widths={[180, 342]}
+              sizes="(min-width: 1024px) 272px, 45vw"
+              class="aspect-[342/396] h-auto w-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <figcaption class="absolute inset-0 grid place-items-center bg-brand-500/0 text-white opacity-0 transition duration-300 group-hover:bg-brand-500/45 group-hover:opacity-100">
+              <Icon name="instagram" class="size-9" />
+              <span class="sr-only">{post.alt}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

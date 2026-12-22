@@ -1,0 +1,46 @@
+---
+import { Image } from "astro:assets";
+import tulipVase from "../assets/images/deal/tulip-vase.webp";
+import ButtonLink from "./ui/ButtonLink.astro";
+---
+
+<section
+  id="deals"
+  class="bg-brand-50 py-20 sm:py-24"
+  aria-labelledby="deal-title"
+>
+  <div class="container-site grid items-center gap-12 md:grid-cols-2 lg:gap-20">
+    <div class="text-center md:order-none" data-reveal>
+      <p class="mb-4 inline-block rounded-full bg-brand-500 px-4 py-1 text-sm font-bold tracking-wide text-white uppercase">
+        Limited time
+      </p>
+      <h2
+        id="deal-title"
+        class="text-3xl font-black tracking-tight text-balance sm:text-4xl lg:text-5xl"
+      >
+        Hot Deal! Sale Up To 25% <span class="text-brand-500">Off</span>
+      </h2>
+      <p class="mx-auto mt-5 max-w-md text-lg leading-relaxed text-muted">
+        Fresh red tulips in a hand-tied glass vase. Sign up today to unlock the
+        discount on this and every seasonal bouquet.
+      </p>
+      <ButtonLink href="#newsletter" class="mt-8">
+        Sign Up
+      </ButtonLink>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-xs sm:max-w-sm" data-reveal>
+      <div
+        class="absolute inset-x-6 bottom-0 h-3/4 rounded-full bg-brand-200/60 blur-2xl"
+        aria-hidden="true"
+      ></div>
+      <Image
+        src={tulipVase}
+        alt="Red tulips in a glass vase tied with a white ribbon"
+        widths={[240, 318]}
+        sizes="(min-width: 640px) 384px, 80vw"
+        class="relative h-auto w-full transition-transform duration-700 hover:-rotate-2"
+      />
+    </div>
+  </div>
+</section>

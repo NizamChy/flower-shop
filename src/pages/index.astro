@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Hero from "../components/Hero.astro";
+import FeaturedFlowers from "../components/FeaturedFlowers.astro";
+import HotDeal from "../components/HotDeal.astro";
+import InstagramGallery from "../components/InstagramGallery.astro";
+import Newsletter from "../components/Newsletter.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+---
+
+<BaseLayout>
+  <SiteHeader />
+  <main id="main">
+    <Hero />
+    <FeaturedFlowers />
+    <HotDeal />
+    <InstagramGallery />
+    <Newsletter />
+  </main>
+  <SiteFooter />
+</BaseLayout>

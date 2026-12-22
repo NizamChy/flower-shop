@@ -1,0 +1,98 @@
+---
+import { navLinks } from "../data/site";
+import Icon from "./ui/Icon.astro";
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 data-[scrolled=true]:bg-white/90 data-[scrolled=true]:shadow-sm data-[scrolled=true]:backdrop-blur-md"
+>
+  <nav
+    class="container-site flex h-18 items-center justify-between"
+    aria-label="Main"
+  >
+    <a href="#home" class="text-2xl font-black tracking-tight">
+      <span class="text-brand-500">Flower</span>Shop
+      <span class="sr-only">— back to top</span>
+    </a>
+
+    <ul class="hidden items-center gap-8 md:flex">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="relative py-2 font-bold text-ink/80 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand-500 after:transition-transform hover:text-ink hover:after:scale-x-100"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <button
+      type="button"
+      id="menu-toggle"
+      class="grid size-11 place-items-center rounded-lg text-ink transition hover:bg-brand-100 md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="sr-only">Open menu</span>
+      <Icon name="menu" class="size-6" />
+    </button>
+  </nav>
+
+  <div
+    id="mobile-menu"
+    class="border-t border-brand-100 bg-white shadow-lg md:hidden"
+    hidden
+  >
+    <ul class="container-site flex flex-col py-3">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="block rounded-md px-2 py-3 font-bold text-ink/80 hover:bg-brand-50 hover:text-brand-600"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById("site-header")!;
+  const toggle = document.getElementById("menu-toggle")!;
+  const menu = document.getElementById("mobile-menu")!;
+  const label = toggle.querySelector(".sr-only")!;
+
+  const setScrolled = () => {
+    const scrolled = window.scrollY > 8 || !menu.hidden;
+    header.dataset.scrolled = String(scrolled);
+  };
+
+  const setOpen = (open: boolean) => {
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    label.textContent = open ? "Close menu" : "Open menu";
+    setScrolled();
+  };
+
+  toggle.addEventListener("click", () => setOpen(Boolean(menu.hidden)));
+  menu.addEventListener("click", (event) => {
+    if ((event.target as HTMLElement).closest("a")) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menu.hidden) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.matchMedia("(min-width: 48rem)").addEventListener("change", (e) => {
+    if (e.matches) setOpen(false);
+  });
+
+  window.addEventListener("scroll", setScrolled, { passive: true });
+  setScrolled();
+</script>

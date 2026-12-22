@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import tulips from "../assets/images/hero/tulips.webp";
+import ButtonLink from "./ui/ButtonLink.astro";
+import Icon from "./ui/Icon.astro";
+---
+
+<section
+  id="home"
+  class="relative overflow-hidden bg-brand-100"
+  aria-labelledby="hero-title"
+>
+  <div
+    class="pointer-events-none absolute -top-32 -left-32 size-96 rounded-full bg-brand-200/50 blur-3xl"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-site relative grid items-center gap-10 pt-28 pb-0 lg:min-h-[min(53rem,100svh)] lg:grid-cols-2 lg:pt-24">
+    <div class="max-w-xl text-center lg:text-left" data-reveal>
+      <p class="mb-5 inline-block rounded-full bg-white/70 px-4 py-1.5 text-sm font-bold tracking-wide text-brand-600 uppercase">
+        Fresh from local growers
+      </p>
+      <h1
+        id="hero-title"
+        class="text-4xl leading-[1.1] font-black tracking-tight text-balance sm:text-6xl xl:text-7xl"
+      >
+        Let's make beautiful flowers a part of your life.
+      </h1>
+      <p class="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-muted lg:mx-0">
+        Hand-tied bouquets, seasonal stems and potted blooms, picked the morning
+        they ship. Order before 2&nbsp;pm and we'll deliver the same day.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+        <ButtonLink href="#featured">
+          Shop Now
+          <Icon name="arrow" class="size-4" />
+        </ButtonLink>
+        <a
+          href="#deals"
+          class="rounded-lg px-5 py-3.5 font-bold text-ink underline-offset-4 hover:text-brand-600 hover:underline"
+        >
+          See today's deal
+        </a>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-xs self-end sm:max-w-sm lg:max-w-lg">
+      <Image
+        src={tulips}
+        alt="A bunch of fresh pink tulips"
+        widths={[320, 480, 635]}
+        sizes="(min-width: 1024px) 512px, (min-width: 640px) 448px, 90vw"
+        loading="eager"
+        fetchpriority="high"
+        class="relative h-auto w-full drop-shadow-2xl motion-safe:animate-float"
+      />
+    </div>
+  </div>
+</section>

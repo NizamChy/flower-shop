@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+
+const home = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Page not found — FlowerShop">
+  <main
+    id="main"
+    class="grid min-h-svh place-items-center bg-brand-100 px-6 text-center"
+  >
+    <div>
+      <p class="text-7xl font-black text-brand-500 sm:text-8xl">404</p>
+      <h1 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">
+        This page has wilted.
+      </h1>
+      <p class="mx-auto mt-4 max-w-md text-lg text-muted">
+        The page you're looking for doesn't exist or has moved.
+      </p>
+      <ButtonLink href={home} class="mt-8">
+        Back to the shop
+      </ButtonLink>
+    </div>
+  </main>
+</BaseLayout>

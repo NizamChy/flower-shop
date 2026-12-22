@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import { featuredFlowers, perks } from "../data/site";
+import SectionHeading from "./ui/SectionHeading.astro";
+---
+
+<section id="featured" class="py-20 sm:py-28" aria-labelledby="featured-title">
+  <div class="container-site">
+    <SectionHeading id="featured-title" title="Our Featured Flowers">
+      This week's favourites, arranged by our florists and ready to brighten a
+      table, a desk or someone's day.
+    </SectionHeading>
+
+    <ul class="mx-auto mt-14 grid max-w-xs gap-10 sm:max-w-6xl sm:grid-cols-3 sm:gap-4 lg:gap-6">
+      {featuredFlowers.map((flower, index) => (
+        <li
+          class="group"
+          data-reveal
+          style={`--reveal-delay: ${index * 120}ms`}
+        >
+          <article>
+            <div
+              class:list={[
+                "flex aspect-[31/40] items-end justify-center overflow-hidden rounded-t-full px-6 pt-12 lg:px-8 lg:pt-16",
+                flower.tone,
+              ]}
+            >
+              <Image
+                src={flower.image}
+                alt={flower.name}
+                widths={[240, 370]}
+                sizes="(min-width: 1024px) 300px, (min-width: 640px) 40vw, 80vw"
+                class="h-full w-auto object-contain object-bottom transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="mt-5 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 text-center">
+              <h3 class="text-xl font-bold underline decoration-2 underline-offset-4 transition-colors group-hover:text-brand-600">
+                {flower.name}
+              </h3>
+              <p class="font-bold text-brand-500">{flower.price}</p>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+
+    <ul
+      class="mx-auto mt-20 grid max-w-6xl gap-8 rounded-2xl bg-mist px-6 py-10 sm:grid-cols-3 sm:px-10 sm:py-14"
+      aria-label="Why shop with us"
+      data-reveal
+    >
+      {perks.map((perk) => (
+        <li class="flex flex-col items-center gap-4 text-center">
+          <Image
+            src={perk.icon}
+            alt=""
+            width={64}
+            height={64}
+            class="size-16"
+          />
+          <p class="text-lg font-bold text-ink/80">{perk.title}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
